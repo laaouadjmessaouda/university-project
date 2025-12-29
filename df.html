@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Navigation Menu Example</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+      .nav {
+        display: flex;
+        list-style: none;
+        padding: 0;
+        background: #2c3e50;
+        justify-content: space-evenly;
+        align-items: center;
+        height: 50px;
+      }
+      .nav > li {
+        padding: 10px 20px;
+        color: white;
+        cursor: pointer;
+        position: relative;
+      }
+      .nav ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        display: none; /* hide submenu initially */
+        background: #34495e;
+        min-width: 150px;
+        z-index: 100;
+      }
+      .nav ul li {
+        padding: 8px 15px;
+        color: #ecf0f1;
+        border-bottom: 1px solid #2c3e50;
+      }
+      .nav ul li:hover {
+        background: #3d566e;
+      }
+    </style>
+  </head>
+
+  <body>
+    <ul class="nav">
+      <li id="popMenu">
+        Departments
+        <ul id="subMenu"></ul>
+      </li>
+      <li>About</li>
+      <li>Student's Portal</li>
+    </ul>
+
+    <script>
+      // Departments array
+      const dep = ["MI", "SM", "CMT", "ST"];
+
+      $(document).ready(() => {
+        // Populate submenu using map() and join
+
+        $("#subMenu").html(dep.map((d) => `<li>${d}</li>`).join(""));
+
+        // Hover to show/hide submenu
+        $("#popMenu").hover(
+          () => $("#subMenu").stop(true, true).slideDown(200), // mouse enter
+          () => $("#subMenu").stop(true, true).slideUp(200) // mouse leave
+        );
+      });
+    </script>
+  </body>
+</html>
